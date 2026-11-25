@@ -25,15 +25,15 @@ In open source I work on inference engines end to end: CUDA-graph capture and pi
 
 - **TorchRL** — agent state stays correct after a tool call: `IncrementalTokenizer`'s prompt tokens kept in sync with tool results ([#4674](https://github.com/pytorch/rl/pull/4674))
 - **AgentENV** — agent gateway reliability: close slow and idle HTTP client connections ([#455](https://github.com/kvcache-ai/AgentENV/pull/455))
-- **verl** — keep the prompt out of an empty tool-agent-loop response ([#8479](https://github.com/verl-project/verl/pull/8479))
-- **M\*** — LiveKit voice agent over one session: STT, LLM and TTS ([#476](https://github.com/mstar-project/mstar/pull/476))
+- **OpenSandbox** — sandbox command runs end cleanly: deleting a bash session kills every active run ([#2731](https://github.com/opensandbox-group/OpenSandbox/pull/2731)), closing a PTY shell stops its background jobs ([#2733](https://github.com/opensandbox-group/OpenSandbox/pull/2733)), and overlong output lines are split instead of buffered ([#2729](https://github.com/opensandbox-group/OpenSandbox/pull/2729))
+- **M\*** — LiveKit voice agent over one session: STT, LLM and TTS ([#476](https://github.com/mstar-project/mstar/pull/476)); semantic turn detection for `/v1/realtime` with Pipecat Smart Turn v3, so a pause mid-sentence doesn't end the turn ([#672](https://github.com/mstar-project/mstar/pull/672))
 
 **Secure distributed infrastructure**
 
 - **M\*** — removed unsafe pickle serialization from the control plane, closing an unauthenticated RCE ([#407](https://github.com/mstar-project/mstar/pull/407))
 - **M\*** — secure model loading, without executing checkpoint repository code ([#654](https://github.com/mstar-project/mstar/pull/654))
 - **M\*** — API authentication across serving endpoints ([#626](https://github.com/mstar-project/mstar/pull/626))
-- **M\*** — refuse a socket or upload directory as a runtime directory ([#617](https://github.com/mstar-project/mstar/pull/617)); allowlisted remote media fetch ([#645](https://github.com/mstar-project/mstar/pull/645)); worker and decoder error text kept out of client responses ([#646](https://github.com/mstar-project/mstar/pull/646))
+- **M\*** — refuse a socket or upload directory as a runtime directory ([#617](https://github.com/mstar-project/mstar/pull/617)); allowlisted remote media fetch ([#645](https://github.com/mstar-project/mstar/pull/645)); worker and decoder error text kept out of client responses ([#646](https://github.com/mstar-project/mstar/pull/646)); client request IDs limited to 128 safe characters ([#618](https://github.com/mstar-project/mstar/pull/618))
 
 **Model evaluation and observability**
 
@@ -45,24 +45,28 @@ In open source I work on inference engines end to end: CUDA-graph capture and pi
 **Inference and reinforcement learning**
 
 - **M\*** — GPU batching and memory-pressure recovery: a refused admit unwinds exactly what it reserved ([#561](https://github.com/mstar-project/mstar/pull/561)), the engine recovers without stranding requests ([#560](https://github.com/mstar-project/mstar/pull/560)), and a refused batch retries smaller when nothing can be evicted ([#651](https://github.com/mstar-project/mstar/pull/651))
-- **vLLM-Omni** — copy-on-write KV-cache session forking for AR-diffusion ([#4909](https://github.com/vllm-project/vllm-omni/pull/4909))
+- **vLLM-Omni** — engine-side LoRA merge, phase 2: one hardened, capability-checked LoRA weight-sync path for diffusion and AR pipelines ([#10998](https://github.com/vllm-project/vllm-omni/pull/10998))
+- **verl-omni** — LoRA weight sync to vLLM-Omni clones tensors out of the reused IPC bucket buffer ([#838](https://github.com/verl-project/verl-omni/pull/838))
 - **M\*** — hot weight reload for RL rollouts: pause and drain across ranks ([#845](https://github.com/mstar-project/mstar/pull/845)), with the weight version stamped on every output ([#942](https://github.com/mstar-project/mstar/pull/942))
-- **TorchRL** — GSPO reinforcement learning loss for LLM post-training ([#4653](https://github.com/pytorch/rl/pull/4653))
+- **TorchRL** — GSPO reinforcement learning loss for LLM post-training ([#4653](https://github.com/pytorch/rl/pull/4653)); `two_hot_decode` stays exact under Inductor on CUDA, so DreamerV3's compiled learner trains on the right rewards ([#4657](https://github.com/pytorch/rl/pull/4657))
+- **Ray Data** — failed vLLM rows keep their prompt for debugging ([#67665](https://github.com/ray-project/ray/pull/67665))
 - **vLLM** — priority scheduling: preempt running requests for higher-priority ones at `max_num_seqs` ([#45561](https://github.com/vllm-project/vllm/pull/45561))
 - **RLinf** — prefetch embodied micro-batches to the device during the update loop ([#1788](https://github.com/RLinf/RLinf/pull/1788))
 
 **Inference performance**
 
-- **M\*** — 2.3x faster streaming Wan VAE decode ([#425](https://github.com/mstar-project/mstar/pull/425)) and 1.74x on Wan 2.2 with the same decoder ([#437](https://github.com/mstar-project/mstar/pull/437)); Qwen3-Omni streams audio after 12 frames instead of 25 ([#443](https://github.com/mstar-project/mstar/pull/443)); faster first audio for VoxCPM2 and Qwen3-TTS through CUDA-graph capture ([#659](https://github.com/mstar-project/mstar/pull/659), [#661](https://github.com/mstar-project/mstar/pull/661)); no per-step host sync in the denoise loops of Cosmos3, Wan 2.2 and OmniVoice ([#453](https://github.com/mstar-project/mstar/pull/453))
+- **M\*** — 2.3x faster streaming Wan VAE decode ([#425](https://github.com/mstar-project/mstar/pull/425)) and 1.74x on Wan 2.2 with the same decoder ([#437](https://github.com/mstar-project/mstar/pull/437)); Qwen3-Omni streams audio after 12 frames instead of 25 ([#443](https://github.com/mstar-project/mstar/pull/443)); faster first audio for VoxCPM2 and Qwen3-TTS through CUDA-graph capture ([#659](https://github.com/mstar-project/mstar/pull/659), [#661](https://github.com/mstar-project/mstar/pull/661)); no per-step host sync in the denoise loops of Cosmos3, Wan 2.2 and OmniVoice ([#453](https://github.com/mstar-project/mstar/pull/453)); Fun-CosyVoice3 voice-cloning TTS with streamed audio ([#495](https://github.com/mstar-project/mstar/pull/495)) and its flow solve replayed as piecewise CUDA graphs ([#657](https://github.com/mstar-project/mstar/pull/657))
+- **FastVideo** — `torch.compile` reduce-overhead mode works in the shared denoising loop for Wan T2V ([#2047](https://github.com/hao-ai-lab/FastVideo/pull/2047))
 - **Mooncake** — check every task in `transfer_check_status` ([#4913](https://github.com/kvcache-ai/Mooncake/pull/4913))
 
 **Robot learning and embodied RL**
 
-- **LeRobot** — pi0.5 denoise: read-only prefix cache and opt-in CUDA graph, 154 to 56 ms per chunk on one H200 at the same LIBERO success rate ([#5152](https://github.com/huggingface/lerobot/pull/5152), [#5153](https://github.com/huggingface/lerobot/pull/5153)); the same for pi0 ([#5188](https://github.com/huggingface/lerobot/pull/5188)) and GR00T N1.7 ([#5186](https://github.com/huggingface/lerobot/pull/5186)); ACT with SDPA attention and a channels-last backbone ([#5190](https://github.com/huggingface/lerobot/pull/5190))
+- **LeRobot** — pi0.5 denoise: read-only prefix cache and opt-in CUDA graph, 154 to 56 ms per chunk on one H200 at the same LIBERO success rate ([#5152](https://github.com/huggingface/lerobot/pull/5152), [#5153](https://github.com/huggingface/lerobot/pull/5153)); the same for pi0 ([#5188](https://github.com/huggingface/lerobot/pull/5188)) and GR00T N1.7 ([#5186](https://github.com/huggingface/lerobot/pull/5186)); ACT with SDPA attention and a channels-last backbone ([#5190](https://github.com/huggingface/lerobot/pull/5190)), and half-precision ACT inference fixed ([#5191](https://github.com/huggingface/lerobot/pull/5191))
 - **RLinf** — gym-aloha env and LeRobot ACT eval ([#1786](https://github.com/RLinf/RLinf/pull/1786)); eval against running action servers ([#1751](https://github.com/RLinf/RLinf/pull/1751))
 
 **Biology and chemistry**
 
+- **OpenADMET** — check whether a blinded ADMET test set is already public, by searching a local ChEMBL release ([#31](https://github.com/OpenADMET/challenge-data-checker/pull/31))
 - **OpenFold-3** — opt-in CUDA graph for the diffusion denoising step ([#500](https://github.com/aqlaboratory/openfold-3/pull/500))
 - **scientific-agent-skills** — retrosynthesis skill for AiZynthFinder route planning ([#361](https://github.com/K-Dense-AI/scientific-agent-skills/pull/361))
 
