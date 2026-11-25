@@ -28,20 +28,6 @@ In open source I work on inference engines end to end: CUDA-graph capture and pi
 - **OpenSandbox** — sandbox command runs end cleanly: deleting a bash session kills every active run ([#2731](https://github.com/opensandbox-group/OpenSandbox/pull/2731)), closing a PTY shell stops its background jobs ([#2733](https://github.com/opensandbox-group/OpenSandbox/pull/2733)), and overlong output lines are split instead of buffered ([#2729](https://github.com/opensandbox-group/OpenSandbox/pull/2729))
 - **M\*** — LiveKit voice agent over one session: STT, LLM and TTS ([#476](https://github.com/mstar-project/mstar/pull/476)); semantic turn detection for `/v1/realtime` with Pipecat Smart Turn v3, so a pause mid-sentence doesn't end the turn ([#672](https://github.com/mstar-project/mstar/pull/672))
 
-**Secure distributed infrastructure**
-
-- **M\*** — removed unsafe pickle serialization from the control plane, closing an unauthenticated RCE ([#407](https://github.com/mstar-project/mstar/pull/407))
-- **M\*** — secure model loading, without executing checkpoint repository code ([#654](https://github.com/mstar-project/mstar/pull/654))
-- **M\*** — API authentication across serving endpoints ([#626](https://github.com/mstar-project/mstar/pull/626))
-- **M\*** — refuse a socket or upload directory as a runtime directory ([#617](https://github.com/mstar-project/mstar/pull/617)); allowlisted remote media fetch ([#645](https://github.com/mstar-project/mstar/pull/645)); worker and decoder error text kept out of client responses ([#646](https://github.com/mstar-project/mstar/pull/646)); client request IDs limited to 128 safe characters ([#618](https://github.com/mstar-project/mstar/pull/618))
-
-**Model evaluation and observability**
-
-- **M\*** — unified evaluation framework: one runner, a results schema, and TTS, ASR and full-duplex suites ([#502](https://github.com/mstar-project/mstar/pull/502))
-- **M\*** — LLM-based evaluation with measured judge agreement, on a Full-Duplex-Bench v1.5 suite ([#520](https://github.com/mstar-project/mstar/pull/520))
-- **M\*** — Prometheus inference metrics across the API server, conductor, workers and transport, with a Grafana dashboard ([#736](https://github.com/mstar-project/mstar/pull/736) to [#755](https://github.com/mstar-project/mstar/pull/755))
-- **M\*** — base vs PR regression matrix across GPUs, transports, stress and perceptual quality ([#571](https://github.com/mstar-project/mstar/pull/571))
-
 **Inference and reinforcement learning**
 
 - **M\*** — GPU batching and memory-pressure recovery: a refused admit unwinds exactly what it reserved ([#561](https://github.com/mstar-project/mstar/pull/561)), the engine recovers without stranding requests ([#560](https://github.com/mstar-project/mstar/pull/560)), and a refused batch retries smaller when nothing can be evicted ([#651](https://github.com/mstar-project/mstar/pull/651))
@@ -76,6 +62,20 @@ In open source I work on inference engines end to end: CUDA-graph capture and pi
 - **DeepSpeed** — report `train_loss` to monitors again ([#8971](https://github.com/deepspeedai/DeepSpeed/pull/8971))
 - **torchtitan** — skip the pipeline-parallel loss-visibility hint when `LOG_RANK` is unset ([#5724](https://github.com/pytorch/torchtitan/pull/5724))
 - **Liger-Kernel** — GRPO: keep the Triton gradient when `delta < 1 + epsilon_high` ([#1583](https://github.com/linkedin/Liger-Kernel/pull/1583)); mask the LUSPO loss elementwise to match TRL ([#1582](https://github.com/linkedin/Liger-Kernel/pull/1582))
+
+**Secure distributed infrastructure**
+
+- **M\*** — removed unsafe pickle serialization from the control plane, closing an unauthenticated RCE ([#407](https://github.com/mstar-project/mstar/pull/407))
+- **M\*** — secure model loading, without executing checkpoint repository code ([#654](https://github.com/mstar-project/mstar/pull/654))
+- **M\*** — API authentication across serving endpoints ([#626](https://github.com/mstar-project/mstar/pull/626))
+- **M\*** — refuse a socket or upload directory as a runtime directory ([#617](https://github.com/mstar-project/mstar/pull/617)); allowlisted remote media fetch ([#645](https://github.com/mstar-project/mstar/pull/645)); worker and decoder error text kept out of client responses ([#646](https://github.com/mstar-project/mstar/pull/646)); client request IDs limited to 128 safe characters ([#618](https://github.com/mstar-project/mstar/pull/618))
+
+**Model evaluation and observability**
+
+- **M\*** — unified evaluation framework: one runner, a results schema, and TTS, ASR and full-duplex suites ([#502](https://github.com/mstar-project/mstar/pull/502))
+- **M\*** — LLM-based evaluation with measured judge agreement, on a Full-Duplex-Bench v1.5 suite ([#520](https://github.com/mstar-project/mstar/pull/520))
+- **M\*** — Prometheus inference metrics across the API server, conductor, workers and transport, with a Grafana dashboard ([#736](https://github.com/mstar-project/mstar/pull/736) to [#755](https://github.com/mstar-project/mstar/pull/755))
+- **M\*** — base vs PR regression matrix across GPUs, transports, stress and perceptual quality ([#571](https://github.com/mstar-project/mstar/pull/571))
 
 ### Tech
 
